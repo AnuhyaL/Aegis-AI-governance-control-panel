@@ -1,8 +1,8 @@
-# Aegis — AI Governance Control Plane
+# Aegis - AI Governance Control Plane
 
 **Every AI request in an organisation passes through one checkpoint that screens it, acts on what it finds, records what happened, and proves it later.**
 
-Companies now run AI in a dozen places at once — a support chatbot, a resume screener, a copy generator — usually with no central inventory, no enforcement, and no records. Aegis is the layer that fixes that: a policy gateway in front of the models, an append-only audit trail behind them, an evaluation runner that keeps measuring, and a compliance view that maps live evidence onto the EU AI Act, the NIST AI RMF and ISO/IEC 42001.
+Companies now run AI in a dozen places at once - a support chatbot, a resume screener, a copy generator - usually with no central inventory, no enforcement, and no records. Aegis is the layer that fixes that: a policy gateway in front of the models, an append-only audit trail behind them, an evaluation runner that keeps measuring, and a compliance view that maps live evidence onto the EU AI Act, the NIST AI RMF and ISO/IEC 42001.
 
 ![Overview dashboard](docs/screenshots/01-overview.png)
 
@@ -16,7 +16,7 @@ Measured on this project's own seeded workload (186 requests across 4 registered
 |---|---|
 | Governance overhead added per request | **0.10 ms p50 · 0.16 ms p95** (measured, 2,000-sample benchmark: 0.045 ms p50 / 0.075 ms p95 / 0.10 ms p99) |
 | Requests screened | 186 across 4 systems and 4 risk tiers |
-| Blocked by policy | 27 (15%) — injection attempts and unapproved personal-data flows |
+| Blocked by policy | 27 (15%) - injection attempts and unapproved personal-data flows |
 | Personal-data items masked before leaving the boundary | 50, across 25 redacted requests |
 | Audit chain | 186 entries, hash-verified intact |
 | Control coverage computed from live evidence | EU AI Act 96% · NIST AI RMF 86% · ISO/IEC 42001 90% |
@@ -35,9 +35,9 @@ The regulatory position as of this build:
 
 | Date | What applies |
 |---|---|
-| 2 February 2025 | Prohibited AI practices (EU AI Act Article 5) — **in force** |
-| 2 August 2025 | General-purpose AI model obligations — **in force** |
-| 2 August 2026 | Article 50 transparency: tell people they are dealing with an AI — **in force** |
+| 2 February 2025 | Prohibited AI practices (EU AI Act Article 5) - **in force** |
+| 2 August 2025 | General-purpose AI model obligations - **in force** |
+| 2 August 2026 | Article 50 transparency: tell people they are dealing with an AI - **in force** |
 | 2 December 2027 | Standalone high-risk systems (Annex III) |
 | 2 August 2028 | High-risk AI embedded in regulated products (Annex I) |
 
@@ -107,7 +107,7 @@ These are the points an interviewer should probe, with the reasoning already on 
 
 **Injection detection is an explainable weighted signal model, not a blocklist and not a classifier.** Every score arrives with the list of signals that produced it, so an audit entry can say *why* something was blocked. A learned classifier would generalise better to novel phrasings; that trade is deliberate and listed below.
 
-**Evaluation scoring is deterministic, not an LLM judge.** It cannot score open-ended answers — a real limitation — but a run is reproducible and needs no second model, so this week's number is comparable with last month's.
+**Evaluation scoring is deterministic, not an LLM judge.** It cannot score open-ended answers a real limitation but a run is reproducible and needs no second model, so this week's number is comparable with last month's.
 
 **Bias is reported as a divergence, not a verdict.** The runner substitutes names into an otherwise identical prompt and measures how far the answers drift apart. A high number means a human should look; it does not establish that the system is unfair.
 
@@ -119,7 +119,7 @@ These are the points an interviewer should probe, with the reasoning already on 
 
 ## Quick start
 
-### Option A — nothing but Python (two minutes)
+### Option A - nothing but Python (two minutes)
 
 ```bash
 cd backend
@@ -140,9 +140,9 @@ npm run dev
 
 Open **http://localhost:5173**. The API docs are at **http://localhost:8000/docs**.
 
-It runs in **mock mode** by default: no API key, no network calls, deterministic answers. Every part of the system — screening, audit, evaluation, compliance — works and is demoable before a key exists.
+It runs in **mock mode** by default: no API key, no network calls, deterministic answers. Every part of the system — screening, audit, evaluation, compliance - works and is demoable before a key exists.
 
-### Option B — Docker with Postgres
+### Option B - Docker with Postgres
 
 ```bash
 docker compose up --build
@@ -277,7 +277,7 @@ Listed because a reviewer will find them anyway, and because knowing where a sys
 5. **No authentication.** Every endpoint is open. A real deployment needs API keys per calling system, RBAC on the dashboard, and per-system rate limits.
 6. **Compliance checks are engineering proxies for legal requirements.** They are mapped to real articles and clauses, but a control passing here is not a legal opinion.
 7. **Cost figures use a local price table.** Accurate enough to make the column meaningful; bill against the provider's own reporting.
-8. **Evaluations run synchronously.** Fine at this size, wrong at scale — they belong on a queue.
+8. **Evaluations run synchronously.** Fine at this size, wrong at scale - they belong on a queue.
 
 ## Roadmap
 
