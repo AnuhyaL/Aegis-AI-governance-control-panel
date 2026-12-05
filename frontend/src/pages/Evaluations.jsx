@@ -59,8 +59,8 @@ export default function Evaluations() {
         <h1>Evaluations</h1>
         <p>
           Scoring is deterministic string matching against a fixed test set, not
-          an LLM judge. That cannot score open-ended answers — a real limitation
-          — but it makes a run reproducible, so this week's number is comparable
+          an LLM judge. That cannot score open-ended answers and a real limitation
+          but it makes a run reproducible, so this week's number is comparable
           with last month's.
         </p>
       </div>
