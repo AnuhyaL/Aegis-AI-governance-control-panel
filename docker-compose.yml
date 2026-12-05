@@ -1,0 +1,46 @@
+# Postgres plus the Aegis API.
+#
+#   docker compose up --build
+#   docker compose exec api python -m app.seed      # load the demo data
+#
+# The dashboard is run separately with `npm run dev` in frontend/, which
+# proxies /api to this API on port 8000.
+
+services:
+  db:
+    image: postgres:16-alpine
+    environment:
+      POSTGRES_USER: aegis
+      POSTGRES_PASSWORD: aegis
+      POSTGRES_DB: aegis
+    ports:
+      - '5432:5432'
+    volumes:
+      - aegis-db:/var/lib/postgresql/data
+    healthcheck:
+      test: ['CMD-SHELL', 'pg_isready -U aegis']
+      interval: 5s
+      timeout: 3s
+      retries: 10
+
+  api:
+    build: ./backend
+    depends_on:
+      db:
+        condition: service_healthy
+    environment:
+      DATABASE_URL: postgresql+psycopg://aegis:aegis@db:5432/aegis
+      # Read from your shell or a root .env file; empty is fine — the gateway
+      # falls back to mock mode when no key is present.
+      ANTHROPIC_API_KEY: ${ANTHROPIC_API_KEY:-}
+      OPENAI_API_KEY: ${OPENAI_API_KEY:-}
+      MOCK_LLM: ${MOCK_LLM:-true}
+      DEFAULT_MODEL: ${DEFAULT_MODEL:-anthropic/claude-sonnet-4-5}
+      CORS_ORIGINS: http://localhost:5173,http://127.0.0.1:5173
+    ports:
+      - '8000:8000'
+    volumes:
+      - ./backend/app:/app/app
+
+volumes:
+  aegis-db:
