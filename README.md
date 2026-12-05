@@ -2,7 +2,7 @@
 
 **Every AI request in an organisation passes through one checkpoint that screens it, acts on what it finds, records what happened, and proves it later.**
 
-Companies now run AI in a dozen places at once - a support chatbot, a resume screener, a copy generator - usually with no central inventory, no enforcement, and no records. Aegis is the layer that fixes that: a policy gateway in front of the models, an append-only audit trail behind them, an evaluation runner that keeps measuring, and a compliance view that maps live evidence onto the EU AI Act, the NIST AI RMF and ISO/IEC 42001.
+Companies now run AI in a dozen places at once where it supports chatbot, a resume screener, a copy generator usually with no central inventory, no enforcement, and no records. Aegis is the layer that fixes that: a policy gateway in front of the models, an append-only audit trail behind them, an evaluation runner that keeps measuring, and a compliance view that maps live evidence onto the EU AI Act, the NIST AI RMF and ISO/IEC 42001.
 
 ![Overview dashboard](docs/screenshots/01-overview.png)
 
