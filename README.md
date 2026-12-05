@@ -294,4 +294,4 @@ Listed because a reviewer will find them anyway, and because knowing where a sys
 
 ## Licence
 
-MIT. Built as a portfolio project; the frameworks and article references are real, the example systems and traffic are synthetic.
+Built as a portfolio project; the frameworks and article references are real, the example systems and traffic are synthetic.
