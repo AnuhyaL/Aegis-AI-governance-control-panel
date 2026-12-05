@@ -105,7 +105,7 @@ export default function Playground() {
             Send through gateway
           </button>
           <span className="muted" style={{ fontSize: 12 }}>
-            Try the same text as the chatbot and as the resume screener — the
+            Try the same text as the chatbot and as the resume screener, the
             tier changes the outcome.
           </span>
         </div>
