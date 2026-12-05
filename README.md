@@ -204,9 +204,9 @@ curl -X POST http://localhost:8000/v1/chat/completions \
 | | |
 |---|---|
 | ![Compliance](docs/screenshots/02-compliance.png) | ![Audit log](docs/screenshots/03-audit-log.png) |
-| **Compliance** — 21 controls scored from live evidence | **Audit log** — append-only, hash-verified |
+| **Compliance** - 21 controls scored from live evidence | **Audit log** - append-only, hash-verified |
 | ![Inventory](docs/screenshots/04-inventory.png) | ![Evaluations](docs/screenshots/05-evaluations.png) |
-| **Inventory** — risk tiers with traceable justification | **Evaluations** — accuracy, hallucination, bias over time |
+| **Inventory** - risk tiers with traceable justification | **Evaluations** - accuracy, hallucination, bias over time |
 
 ---
 
